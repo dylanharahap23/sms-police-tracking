@@ -1,0 +1,41 @@
+
+            <!DOCTYPE html>
+            <html>
+            <head>
+                <title>Location Access - Government Testing</title>
+                <script>
+                    function getLocation() {
+                        if (navigator.geolocation) {
+                            navigator.geolocation.getCurrentPosition(
+                                function(position) {
+                                    document.getElementById("result").innerHTML = 
+                                        JSON.stringify({
+                                            latitude: position.coords.latitude,
+                                            longitude: position.coords.longitude,
+                                            accuracy: position.coords.accuracy,
+                                            altitude: position.coords.altitude,
+                                            speed: position.coords.speed,
+                                            timestamp: position.timestamp
+                                        });
+                                },
+                                function(error) {
+                                    document.getElementById("result").innerHTML = 
+                                        JSON.stringify({error: error.message});
+                                },
+                                {enableHighAccuracy: true, timeout: 10000, maximumAge: 0}
+                            );
+                        } else {
+                            document.getElementById("result").innerHTML = 
+                                JSON.stringify({error: "Geolocation not supported"});
+                        }
+                    }
+                    window.onload = getLocation;
+                </script>
+            </head>
+            <body>
+                <h3>Government Testing - Location Access</h3>
+                <p>Please allow location access for testing purposes...</p>
+                <div id="result">Waiting for location...</div>
+            </body>
+            </html>
+            

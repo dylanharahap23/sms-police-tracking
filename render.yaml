@@ -1,0 +1,9 @@
+﻿services:
+  - type: web
+    name: sms-police-tracking
+    env: python
+    buildCommand: pip install -r server/requirements.txt
+    startCommand: python server/main.py
+    envVars:
+      - key: PORT
+        value: 8765
